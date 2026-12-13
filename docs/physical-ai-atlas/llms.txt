@@ -1,0 +1,24 @@
+# Physical AI Atlas
+
+> 把 Agent Harness 放到交通现场。每期追一个能被推翻的问题，把反例、代价和下一步放在一起。
+
+## Start here
+
+- [Curated hypotheses and evidence](https://chatgpu.github.io/physical-ai-atlas/atlas.json)
+- [Numerical records, controls and units](https://chatgpu.github.io/physical-ai-atlas/experiments.json)
+- [Synthetic single-bay telemetry example](https://chatgpu.github.io/physical-ai-atlas/field-example.csv)
+
+## Recheck one decision
+
+先核验最强近邻，再寻找能推翻主张的证据。明确区分模型推演、实测代理任务与拟做实验。保留负结果，由人判断是否投入下一步。
+
+- [01 装卸恢复](https://chatgpu.github.io/physical-ai-atlas/?topic=yard#lab) · 配对离散事件仿真。六车短途工况下，固定回放时补救每百循环多交付 4.73 份。重算车辆往返后少交付 4.76 份。原先那条“有人等就走”的联合规则没过吞吐门槛。
+  若车辆不循环、必须定量交付，或到达时间完全由外部预约锁定，停止当前设定。基线无法重现班产量与尾部等待时，不比较新策略。
+- [02 对接误判](https://chatgpu.github.io/physical-ai-atlas/?topic=verdict#lab) · 论文数值复核与解析反例。五步独立模型中，每步成功率 80%，每步最多尝试五次，评估准确率 93%。错误方向不同可得到 65.73% 或 99.28%。这些数值来自计算。
+  如果匹配真实通过率和节拍后，近失训练没有胜过补观察，停止扩大近失采集。若独立证据无法判真，先修标签。
+- [03 接触反馈](https://chatgpu.github.io/physical-ai-atlas/?topic=sensor#lab) · 实机压力记录的离线代理任务。1 秒主窗口上，均值和峰值比两点采样只高 0.11 个百分点。预设门槛是 5 点。两秒窗口的收益不能替换主结果。
+  如果只有同源压力标签，停止把该任务解释成接触识别。独立标签上未胜过等预算基线时，停止训练复杂摘要器。
+
+## Credit
+
+- Linjama, Huova, Tammisto, Tervonen & Ahola (2024), doi:10.5281/zenodo.10639199. CC BY 4.0. A-chamber lift pressure quantized to integer kPa, sliced into windows. https://creativecommons.org/licenses/by/4.0/

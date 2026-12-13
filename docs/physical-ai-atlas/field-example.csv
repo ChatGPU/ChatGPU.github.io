@@ -1,0 +1,7 @@
+shift,vehicle,arrive_s,start_s,decision_s,leave_s,unload_s,ready_s,fill_ratio,action,partial_allowed
+S0,T1,0,0,65,68,194,335,0.67,send,1
+S0,T2,44,68,135,168,297,433,0.98,restore,1
+S0,T3,95,168,237,261,369,491,0.95,retry,1
+S0,T1,340,340,408,410,548,688,1.00,complete,1
+S0,T2,445,445,514,516,650,773,0.68,send,1
+S0,T3,512,516,584,587,697,840,1.00,complete,1
